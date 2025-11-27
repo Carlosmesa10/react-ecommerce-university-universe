@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import type { Producto } from '../../services/ecommerce/productos.services';
-import ProductCard from '../../components/ProductCard';
 import { productosService } from '../../services/ecommerce/productos.services';
+import ProductCard from '../../components/ProductCard'
 
 const CATEGORIAS = ['smartphones', 'laptops', 'tablets', 'groceries'];
 

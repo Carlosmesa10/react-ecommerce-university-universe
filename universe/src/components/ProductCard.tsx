@@ -1,5 +1,6 @@
 import type { Producto } from '../services/ecommerce/productos.services';
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 
 interface ProductCardProps {
   producto: Producto;
@@ -39,16 +40,18 @@ export default function ProductCard({ producto, onAddCart }: ProductCardProps) {
       <div className="card-body d-flex flex-column">
         <h5 className="card-title">{producto.nombre}</h5>
         <p className="card-text text-muted small">{producto.descripcion}</p>
-        
+
         <div className="mt-auto">
           <div className="d-flex justify-content-between align-items-center mb-3">
-            <span className="badge bg-info text-capitalize">{producto.categoria || 'Sin categoría'}</span>
+            <span className="badge bg-info text-capitalize">
+              {producto.categoria || 'Sin categoría'}
+            </span>
             <span className={`badge ${producto.stock > 0 ? 'bg-success' : 'bg-danger'}`}>
               {producto.stock > 0 ? `${producto.stock} en stock` : 'Agotado'}
             </span>
           </div>
 
-          <div className="d-flex justify-content-between align-items-center">
+          <div className="d-flex justify-content-between align-items-center mb-2">
             <h5 className="mb-0 text-primary">
               ${producto.precio.toFixed(2)}
             </h5>
@@ -60,9 +63,15 @@ export default function ProductCard({ producto, onAddCart }: ProductCardProps) {
               Agregar
             </button>
           </div>
+
+          <Link
+            to={`/product/${producto.id}`}
+            className="btn btn-outline-secondary btn-sm w-100"
+          >
+            Ver detalle
+          </Link>
         </div>
       </div>
     </div>
   );
 }
-
